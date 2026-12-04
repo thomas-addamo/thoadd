@@ -13,7 +13,7 @@ export function Footer({ content, lang, onHome = true }: { content: Content; lan
   const link = "ui flex min-h-9 w-fit items-center text-[15px] text-su-terracotta underline decoration-[color-mix(in_srgb,currentColor_40%,transparent)] underline-offset-4 hover:text-su-terracotta hover:decoration-current";
 
   return (
-    <footer id="contatti" aria-labelledby="footer-title" className="relative overflow-hidden bg-terracotta text-su-terracotta">
+    <footer id="contatti" aria-labelledby="footer-title" className="foot-wipe relative overflow-hidden bg-terracotta text-su-terracotta">
       <div className="wrap pt-[clamp(56px,7vw,96px)]">
         <div className="g12 gap-y-12">
           <div className="c1-6 flex flex-col items-start gap-5" data-reveal>

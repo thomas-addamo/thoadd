@@ -24,22 +24,14 @@ export function Header({ lang, cv, github, onHome = true }: { lang: Lang; cv: Co
   const t = ui[lang];
   const path = usePathname();
   const [compact, setCompact] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState<string | null>(null);
 
-  // Si stringe dopo i primi 24 px; scendendo si nasconde, risalendo ricompare.
+  // Resta sempre in alto: dopo i primi 24 px si stringe e prende il filo.
   useEffect(() => {
-    let last = window.scrollY;
     let frame = 0;
     const onScroll = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setCompact(y > 24);
-        if (y < 480 || y < last - 4) setHidden(false);
-        else if (y > last + 4) setHidden(true);
-        last = y;
-      });
+      frame = requestAnimationFrame(() => setCompact(window.scrollY > 24));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -67,10 +59,9 @@ export function Header({ lang, cv, github, onHome = true }: { lang: Lang; cv: Co
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 border-b bg-carta transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
-        compact ? "border-filo" : "border-transparent"
-      } ${hidden ? "-translate-y-full" : ""}`}
+      className={`fixed inset-x-0 top-0 z-40 border-b bg-carta transition-[border-color] duration-500 ${compact ? "border-filo" : "border-transparent"}`}
     >
+      <span aria-hidden="true" className="scroll-progress" />
       <div className={`wrap flex items-center justify-between gap-4 transition-[height] duration-500 ${compact ? "h-16" : "h-16 md:h-[76px]"}`}>
         <Link id="site-logo" href={home} aria-label={t.home} className="flex min-h-11 items-center gap-2.5 text-inchiostro no-underline hover:text-inchiostro">
           <Mark size={32} />

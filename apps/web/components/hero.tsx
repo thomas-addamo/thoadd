@@ -9,7 +9,7 @@ import { Rich } from "./rich";
 function CoverBlocks() {
   const b = (i: number) => ({ "--i": i }) as React.CSSProperties;
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+    <div aria-hidden="true" className="cover-par pointer-events-none absolute inset-0">
       <div className="cover-lines absolute inset-0" />
       <div className="cblock top-0 right-0 h-[58%] w-[34%] bg-terracotta max-md:h-[184px] max-md:w-[42%]" style={b(0)} />
       <div className="cblock top-[58%] right-[20%] h-[42%] w-[14%] bg-oliva max-md:top-[120px] max-md:right-[42%] max-md:h-[64px] max-md:w-[16%]" style={b(1)} />

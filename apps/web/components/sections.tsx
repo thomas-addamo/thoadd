@@ -18,8 +18,9 @@ function Chapter({ label, title, note, id, children }: { label: string; title: s
   return (
     <div className="c1-4 flex flex-col gap-3" data-reveal>
       {n && (
-        <span className="num" aria-hidden="true">
-          {n}
+        <span className="num-mask" aria-hidden="true">
+          <span className="num">{n}</span>
+          <span className="rule-grow" />
         </span>
       )}
       <h2 id={id} className="title-l m-0">
@@ -96,7 +97,7 @@ export function Journey({ content, lang }: Props) {
               key={e.id}
               data-reveal
               style={{ "--d": i } as React.CSSProperties}
-              className="row grid gap-x-6 gap-y-2 border-b border-filo py-5 md:grid-cols-[140px_minmax(0,1fr)] md:px-3"
+              className="row slide grid gap-x-6 gap-y-2 border-b border-filo py-5 md:grid-cols-[140px_minmax(0,1fr)] md:px-3"
             >
               <span className="label pt-1.5 !text-terracotta">{t.kinds[e.kind] ?? e.kind}</span>
               <div className="flex flex-col gap-1">
@@ -143,8 +144,9 @@ export function Projects({ content, lang }: Props) {
   return (
     <section id="progetti" aria-labelledby="prog-title" className={section}>
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3" data-reveal>
-        <span className="num" aria-hidden="true">
-          {n}
+        <span className="num-mask" aria-hidden="true">
+          <span className="num">{n}</span>
+          <span className="rule-grow" />
         </span>
         <h2 id="prog-title" className="title-l m-0">
           <Rich text={t.projTitle} />
@@ -247,7 +249,7 @@ export function Skills({ content, lang }: Props) {
           {used.map((level) => (
             <li key={level} className="flex items-center gap-3">
               <span aria-hidden="true" className="relative h-2 w-8 overflow-hidden rounded-[2px] bg-carta-scura">
-                <span className={`absolute inset-y-0 left-0 ${bar[level]}`} />
+                <span className={`fill absolute inset-y-0 left-0 ${bar[level]}`} />
               </span>
               {t.levels[level - 1]}
             </li>
@@ -259,7 +261,7 @@ export function Skills({ content, lang }: Props) {
           <li key={s.id} data-reveal style={{ "--d": i % 6 } as React.CSSProperties} className="flex flex-col gap-2.5 border-b border-filo py-4">
             <span className="text-[17px] leading-6 font-semibold">{s.name}</span>
             <span aria-hidden="true" className="relative h-1.5 overflow-hidden rounded-[2px] bg-carta-scura">
-              <span className={`absolute inset-y-0 left-0 ${bar[s.level] ?? bar[2]}`} />
+              <span className={`fill absolute inset-y-0 left-0 ${bar[s.level] ?? bar[2]}`} />
             </span>
             <span className="sr-only">{t.levels[(s.level || 2) - 1]}</span>
           </li>
