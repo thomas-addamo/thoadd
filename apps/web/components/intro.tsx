@@ -63,7 +63,7 @@ export function Intro({ lang }: { lang: Lang }) {
         <span className="brick block h-[0.9em] w-[0.9em]">
           <Mark size={64} className="size-full" />
         </span>
-        <span className="display overflow-hidden pb-[0.08em] leading-[0.9] tracking-[-0.055em]">
+        <span className="display -mr-[0.15em] overflow-hidden pr-[0.15em] pb-[0.14em] leading-[0.9] tracking-[-0.055em]">
           {letters.map((ch, i) => (
             <span key={i} className="ch" style={{ "--i": i } as React.CSSProperties}>
               {ch}
