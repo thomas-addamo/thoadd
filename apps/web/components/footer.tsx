@@ -5,10 +5,11 @@ import { DownloadCv } from "./download-cv";
 import { Rich } from "./rich";
 
 // Il footer è la copertina finale: un blocco pieno di terracotta con il CV,
-// i contatti e il nome gigante che sale dal bordo.
+// i contatti, i siti dei progetti e il nome gigante che sale dal bordo.
 export function Footer({ content, lang, onHome = true }: { content: Content; lang: Lang; onHome?: boolean }) {
   const t = ui[lang];
   const { profile: me, links, cv } = content;
+  const sites = content.projects.filter((p) => p.url);
   const anchor = (id: string) => (onHome ? `#${id}` : `${homePath(lang)}#${id}`);
   const link = "ui flex min-h-9 w-fit items-center text-[15px] text-su-terracotta underline decoration-[color-mix(in_srgb,currentColor_40%,transparent)] underline-offset-4 hover:text-su-terracotta hover:decoration-current";
 
@@ -24,7 +25,7 @@ export function Footer({ content, lang, onHome = true }: { content: Content; lan
             <DownloadCv cv={cv} lang={lang} label={t.downloadCv} className="mt-2 h-12 !bg-su-terracotta px-6 text-[15px] !text-terracotta hover:!bg-inchiostro hover:!text-carta" />
           </div>
 
-          <div className="c7-12 grid grid-cols-2 gap-6" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
+          <div className={`c7-12 grid grid-cols-2 gap-6 ${sites.length ? "sm:grid-cols-3" : ""}`} data-reveal style={{ "--d": 1 } as React.CSSProperties}>
             <div className="flex flex-col gap-1">
               <p className="label m-0 mb-2 !text-[var(--t-su-terracotta-tenue)]">{t.contacts}</p>
               {me.email && (
@@ -38,6 +39,16 @@ export function Footer({ content, lang, onHome = true }: { content: Content; lan
                 </a>
               ))}
             </div>
+            {sites.length > 0 && (
+              <div className="flex flex-col gap-1">
+                <p className="label m-0 mb-2 !text-[var(--t-su-terracotta-tenue)]">{t.nav.progetti}</p>
+                {sites.map((p) => (
+                  <a key={p.slug} href={p.url!} className={link} rel="noopener" target="_blank">
+                    {p.title} <span aria-hidden="true">&nbsp;↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
             <nav aria-label={t.footerNav} className="flex flex-col gap-1">
               <p className="label m-0 mb-2 !text-[var(--t-su-terracotta-tenue)]">{t.page}</p>
               <a href={anchor("profilo")} className={link}>
