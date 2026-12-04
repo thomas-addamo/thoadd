@@ -13,11 +13,11 @@ export function SiteShell({ content, lang, onHome = false, children }: { content
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-full focus:bg-pill focus:px-5 focus:py-3 focus:text-pill-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-[6px] focus:bg-pill focus:px-5 focus:py-3 focus:text-pill-ink"
       >
         {ui[lang].skip}
       </a>
-      <div id="top" className="sky">
+      <div id="top" className="overflow-x-clip">
         <Header lang={lang} cv={content.cv} github={githubUrl(content)} onHome={onHome} />
         <main id="main">{children}</main>
         <Footer content={content} lang={lang} onHome={onHome} />

@@ -8,7 +8,7 @@
 </a>
 
 **Il CV online di Thomas Addamo.**<br>
-Un sito personale in stile "Atmosfera", un pannello per gestirlo e un CV in PDF sempre aggiornato.
+Un sito personale disegnato con Fornace, un pannello per gestirlo e un CV in PDF sempre aggiornato.
 
 [thoadd.com](https://thoadd.com) · [thoadd.com/cv.pdf](https://thoadd.com/cv.pdf) · [manage.thoadd.com](https://manage.thoadd.com) (privato)
 
@@ -26,7 +26,7 @@ Un sito personale in stile "Atmosfera", un pannello per gestirlo e un CV in PDF 
 - [Database](#database)
 - [Pannello e pubblicazione](#pannello-e-pubblicazione)
 - [Indirizzi del sito](#indirizzi-del-sito)
-- [Design: Atmosfera](#design-atmosfera)
+- [Design: Fornace](#design-fornace)
 - [Deploy e dominio](#deploy-e-dominio)
 - [Sicurezza e privacy](#sicurezza-e-privacy)
 - [Diritti](#diritti)
@@ -60,7 +60,7 @@ thoadd/
 │   ├── web/          thoadd.com: home, pagine progetto, copyright, privacy, /cv.pdf
 │   └── manage/       manage.thoadd.com: login, editor, anteprima, Pubblica
 ├── packages/
-│   ├── ui/           token di Atmosfera, font, monogramma TA, tema chiaro/scuro
+│   ├── ui/           token di Fornace, font, simbolo e nome, tema chiaro/scuro
 │   ├── db/           schema Drizzle, migrazioni, client Neon, seed dei segnaposto
 │   └── cv-pdf/       il CV in PDF (A4, due pagine) con react-pdf
 ├── design/atmosfera/ tavole di riferimento esportate da Claude Design
@@ -79,7 +79,7 @@ thoadd/
 | Ambito | Scelta |
 | --- | --- |
 | Framework | Next.js 16 (App Router) · React 19 · TypeScript |
-| Stile | Tailwind CSS v4 con i token di Atmosfera come variabili CSS |
+| Stile | Tailwind CSS v4 con i token di Fornace come variabili CSS |
 | Dati | Neon Postgres (Francoforte) · Drizzle ORM |
 | File | Vercel Blob (PDF, immagini, allegati) · sharp per ridimensionare e convertire in WebP |
 | PDF | @react-pdf/renderer · qrcode |
@@ -167,15 +167,17 @@ I moduli sono generati da `apps/manage/lib/sections.ts`: per aggiungere un campo
 | `/anteprima?token=…` | Bozza non pubblicata, visibile solo dentro manage |
 | `/api/revalidate` | Rigenerazione delle pagine, chiamata da manage con `REVALIDATE_SECRET` |
 
-## Design: Atmosfera
+## Design: Fornace
 
-Un cielo chiaro che, scorrendo, si addensa in una nebbia pervinca, con il nome "thoadd" gigante e trasparente in fondo. Il riferimento principale è un footer di Serhii Huba per Equal; le tavole sono in `design/atmosfera`.
+Il sito usa **Fornace**, il design system di Thomas: carta, non schermo; un solo colore che parla, la terracotta; fili sottili e niente ombre. Le tavole della proposta sono sulla tela di design "thoadd — Fornace".
 
-- **Colori:** `cloud`, `mist`, `haze`, `aura` (pervinca, colore firma), `iris`, `ink`, `slate`, `night`, `dawn`, definiti in `packages/ui/src/tokens.css`.
-- **Tema scuro:** "Atmosfera di notte", con gli stessi token ridefiniti su `[data-theme="dark"]`. All'inizio segue il sistema, poi ricorda la scelta.
-- **Font:** Clash Display (titoli), General Sans (testo), Instrument Serif corsivo (accenti).
-- **Raggi annidati:** raggio interno = raggio esterno − margine (foglio 32 con margine 16 → immagine 16).
-- **Movimento:** apertura con il monogramma che si disegna, rivelazioni allo scroll, luce e inclinazione al passaggio del mouse. Con "riduci movimento" attivo nel sistema tutto si ferma.
+- **Marchio:** il nome «thoadd.» in Bricolage Grotesque extra bold con il punto in terracotta, e il simbolo, un mattone di terracotta con «ta» ritagliato in carta e il disco ocra. I tracciati sono in `packages/ui/src/logo-paths.ts`, i componenti `Mark` e `Wordmark` in `packages/ui/src/monogram.tsx`.
+- **Colori:** `carta`, `carta-scura`, `filo`, `inchiostro`, `tenue`, `terracotta`, `terracotta-chiara`, `oliva`, `ocra`, definiti in `packages/ui/src/tokens.css`. I colori pieni (terracotta, oliva, ocra) compaiono solo nelle copertine: apertura della home, footer, PDF, immagini di condivisione.
+- **Tema scuro:** l'inchiostro diventa la carta e la terracotta si accende per restare leggibile. All'inizio segue il sistema, poi ricorda la scelta.
+- **Font:** Bricolage Grotesque (titoli), Source Serif 4 (testo), DM Sans (etichette e interfaccia). I file TTF in `apps/web/public/fonts` servono al PDF e alle immagini di condivisione.
+- **Capitoli:** ogni sezione ha il suo numero (01, 02…) in terracotta extra bold.
+- **Raggi:** al massimo 12; annidati, interno = esterno − margine (scheda 12 con margine 8 → immagine 6).
+- **Movimento:** apertura con il mattone che si posa e il nome che sale, blocchi della copertina che si aprono, rivelazioni brevi allo scroll. Con "riduci movimento" attivo nel sistema tutto si ferma.
 
 ## Deploy e dominio
 
@@ -198,6 +200,6 @@ Su Cloudflare i record puntano a Vercel con il proxy **spento** (nuvola grigia, 
 
 ## Diritti
 
-© Thomas Addamo. **Tutti i diritti riservati**, compreso il codice di questo repository, che è pubblico per trasparenza ma non è distribuito con una licenza open source. "thoadd" e il monogramma TA sono segni distintivi di Thomas Addamo. I dettagli sono su [thoadd.com/copyright](https://thoadd.com/copyright).
+© Thomas Addamo. **Tutti i diritti riservati**, compreso il codice di questo repository, che è pubblico per trasparenza ma non è distribuito con una licenza open source. "thoadd" e il simbolo ta sono segni distintivi di Thomas Addamo. I dettagli sono su [thoadd.com/copyright](https://thoadd.com/copyright).
 
-Clash Display e General Sans sono di [Fontshare](https://www.fontshare.com) (ITF Free Font License); Instrument Serif è su [Google Fonts](https://fonts.google.com/specimen/Instrument+Serif) (SIL Open Font License).
+Bricolage Grotesque, Source Serif 4 e DM Sans sono su [Google Fonts](https://fonts.google.com) (SIL Open Font License).

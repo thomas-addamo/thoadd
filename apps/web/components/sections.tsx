@@ -2,29 +2,36 @@ import Link from "next/link";
 import type { Content } from "@thoadd/db/content";
 import { localePath, tr, ui, type Lang } from "@/lib/i18n";
 import { ProtectedPhoto } from "./protected-photo";
-import { RevealWords, Rich } from "./rich";
+import { Rich } from "./rich";
 
 type Props = { content: Content; lang: Lang };
 
-function SectionHead({ label, title, note, id }: { label: string; title: string; note?: string; id: string }) {
+// "02 — Percorso" → numero del capitolo in terracotta e titolo.
+function split(label: string) {
+  const m = label.match(/^(\d+)\s*—\s*(.+)$/);
+  return m ? { n: m[1], name: m[2] } : { n: null, name: label };
+}
+
+// Colonna sinistra di ogni capitolo: numero, titolo, nota.
+function Chapter({ label, title, note, id, children }: { label: string; title: string; note?: string; id: string; children?: React.ReactNode }) {
+  const { n } = split(label);
   return (
-    <div className="g12 mb-16 items-end gap-y-6">
-      <div className="c1-7">
-        <p className="label m-0 mb-6" data-reveal>
-          {label}
-        </p>
-        <h2 id={id} className="title-l m-0" data-words>
-          <RevealWords text={title} />
-        </h2>
-      </div>
-      {note && (
-        <p className="c9-12 m-0 text-slate" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
-          {note}
-        </p>
+    <div className="c1-4 flex flex-col gap-3" data-reveal>
+      {n && (
+        <span className="num" aria-hidden="true">
+          {n}
+        </span>
       )}
+      <h2 id={id} className="title-l m-0">
+        <Rich text={title} />
+      </h2>
+      {note && <p className="quote m-0 max-w-[340px] text-[17px]">{note}</p>}
+      {children}
     </div>
   );
 }
+
+const section = "wrap border-b border-filo py-[clamp(64px,8vw,112px)]";
 
 export function Profile({ content, lang, photoSrc }: Props & { photoSrc: string }) {
   const t = ui[lang];
@@ -36,47 +43,35 @@ export function Profile({ content, lang, photoSrc }: Props & { photoSrc: string 
   ].filter((f) => f.value);
 
   return (
-    <section id="profilo" aria-labelledby="profilo-title" className="wrap pb-40">
-      <div
-        data-reveal
-        className="rounded-[var(--radius-sheet)] bg-cloud p-[clamp(32px,5.6vw,80px)] shadow-[0_60px_120px_-60px_rgb(61_79_184/0.28),0_2px_6px_rgb(61_79_184/0.04)]"
-      >
-        <div className="g12 gap-y-10">
-          <div className="c1-4">
-            <p className="label m-0">{t.profileLabel}</p>
-            {me.photoUrl ? (
-              <ProtectedPhoto src={photoSrc} alt={me.fullName} className="mt-10 aspect-[4/5] w-full max-w-[280px] rounded-[var(--radius-card)]" />
-            ) : (
-              <>
-                <div
-                  aria-hidden="true"
-                  className="mt-10 aspect-[4/5] w-full max-w-[280px] rounded-[var(--radius-card)] shadow-[inset_0_0_0_1px_var(--color-haze)]"
-                  style={{ background: "radial-gradient(circle at 30% 20%, var(--color-cloud), transparent 50%), linear-gradient(160deg, var(--color-mist), color-mix(in srgb, var(--color-aura) 35%, var(--color-cloud)) 55%, var(--color-dawn))" }}
-                />
-                <p className="label mt-3 mb-0">{t.portraitHint}</p>
-              </>
-            )}
+    <section id="profilo" aria-labelledby="profilo-title" className={`${section} g12 gap-y-10`}>
+      <Chapter id="profilo-title" label={t.profileLabel} title={split(t.profileLabel).name}>
+        {me.photoUrl ? (
+          <ProtectedPhoto src={photoSrc} alt={me.fullName} className="mt-6 aspect-[4/5] w-full max-w-[300px] rounded-[12px]" />
+        ) : (
+          <div aria-hidden="true" className="relative mt-6 aspect-[4/5] w-full max-w-[300px] overflow-hidden rounded-[12px] bg-carta-scura">
+            <div className="absolute top-0 right-0 h-2/5 w-2/5 bg-terracotta-chiara" />
+            <p className="caption absolute bottom-4 left-4 m-0">{t.portraitHint}</p>
           </div>
-          <div className="c5-12">
-            {me.headline && (
-              <h2 id="profilo-title" className="title-l m-0" data-words>
-                <RevealWords text={tr(me.headline, lang)} />
-              </h2>
-            )}
-            <p className="mt-10 mb-0 max-w-[640px] text-[clamp(18px,1.4vw,20px)] leading-[1.55]">{tr(me.bio, lang)}</p>
-            {me.bioPersonal && <p className="mt-6 mb-0 max-w-[640px] text-slate">{tr(me.bioPersonal, lang)}</p>}
-            {facts.length > 0 && (
-              <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-6 border-t border-haze pt-8">
-                {facts.map((f) => (
-                  <div key={f.label}>
-                    <p className="label m-0">{f.label}</p>
-                    <p className="m-0 mt-1">{f.value}</p>
-                  </div>
-                ))}
+        )}
+      </Chapter>
+      <div className="c5-12 flex flex-col gap-6" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
+        {me.headline && (
+          <p className="lead m-0">
+            <Rich text={tr(me.headline, lang)} />
+          </p>
+        )}
+        <p className="m-0 max-w-[680px] text-[clamp(17px,1.3vw,19px)] leading-[1.65]">{tr(me.bio, lang)}</p>
+        {me.bioPersonal && <p className="quote m-0 max-w-[680px] border-t border-filo pt-6">{tr(me.bioPersonal, lang)}</p>}
+        {facts.length > 0 && (
+          <dl className="m-0 mt-4 grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] border-t border-inchiostro">
+            {facts.map((f, i) => (
+              <div key={f.label} className={`flex flex-col gap-1 py-3 pr-4 ${i > 0 ? "md:border-l md:border-filo md:pl-4" : ""}`}>
+                <dt className="label">{f.label}</dt>
+                <dd className="m-0">{f.value}</dd>
               </div>
-            )}
-          </div>
-        </div>
+            ))}
+          </dl>
+        )}
       </div>
     </section>
   );
@@ -88,32 +83,27 @@ export function Journey({ content, lang }: Props) {
   const t = ui[lang];
   if (content.experiences.length === 0) return null;
   return (
-    <section id="percorso" aria-labelledby="percorso-title" className="wrap pb-40">
-      <SectionHead id="percorso-title" label={t.expLabel} title={t.expTitle} note={t.expNote} />
-      <ol className="m-0 list-none border-t border-haze p-0">
+    <section id="percorso" aria-labelledby="percorso-title" className={`${section} g12 gap-y-10`}>
+      <Chapter id="percorso-title" label={t.expLabel} title={t.expTitle} note={t.expNote} />
+      <ol className="c5-12 m-0 list-none border-t border-inchiostro p-0">
         {content.experiences.map((e, i) => {
           const from = year(e.startDate);
           const to = year(e.endDate);
           const range = !from ? null : !to ? `${from} — ${t.now}` : from === to ? from : `${from} — ${to}`;
+          const meta = [e.company, range, e.city, tr(e.employmentType, lang)].filter(Boolean).join(" · ");
           return (
             <li
               key={e.id}
               data-reveal
               style={{ "--d": i } as React.CSSProperties}
-              className="spot g12 gap-y-4 rounded-[var(--radius-card)] border-b border-haze px-0 py-10 md:-mx-6 md:px-6"
+              className="row grid gap-x-6 gap-y-2 border-b border-filo py-5 md:grid-cols-[140px_minmax(0,1fr)] md:px-3"
             >
-              <div className="c1-3">
-                {range && <p className="display m-0 text-[clamp(24px,2.2vw,32px)] font-light tracking-[-0.01em]">{range}</p>}
-                <p className="label m-0 mt-1">{[e.city, tr(e.employmentType, lang)].filter(Boolean).join(" · ")}</p>
-              </div>
-              <div className="c4-8">
-                <p className="m-0 mb-3 inline-flex rounded-full border border-haze px-3 py-1 text-[12px] text-slate">{t.kinds[e.kind] ?? e.kind}</p>
+              <span className="label pt-1.5 !text-terracotta">{t.kinds[e.kind] ?? e.kind}</span>
+              <div className="flex flex-col gap-1">
                 <h3 className="title-m m-0">{tr(e.role, lang)}</h3>
-                {e.company && <p className="m-0 mt-1.5 font-medium text-iris">{e.company}</p>}
-              </div>
-              <div className="c9-12">
-                {e.description && <p className="m-0">{tr(e.description, lang)}</p>}
-                {e.technologies.length > 0 && <p className="label m-0 mt-4">{e.technologies.join(" · ")}</p>}
+                {meta && <p className="caption m-0">{meta}</p>}
+                {e.description && <p className="m-0 mt-1">{tr(e.description, lang)}</p>}
+                {e.technologies.length > 0 && <p className="caption m-0 mt-1">{e.technologies.join(" · ")}</p>}
               </div>
             </li>
           );
@@ -123,13 +113,24 @@ export function Journey({ content, lang }: Props) {
   );
 }
 
-// Le tre sfumature del design, usate finché un progetto non ha un'immagine.
-export const projectArt = [
-  "radial-gradient(circle at 70% 30%, #FFFFFF 0, transparent 35%), linear-gradient(140deg, #DCE3F7, #8FA6E0 70%, #F6E3DA)",
-  "radial-gradient(circle at 30% 70%, #F6E3DA 0, transparent 45%), linear-gradient(200deg, #FFFFFF, #DCE3F7 50%, #B3C1EA)",
-  "radial-gradient(circle at 50% 120%, #8FA6E0 0, transparent 60%), conic-gradient(from 120deg at 60% 40%, #F4F6FB, #DCE3F7, #F6E3DA, #FFFFFF, #DCE3F7, #F4F6FB)",
-]
-const projectSlots = ["p1", "p2", "p3"];
+// Finché un progetto non ha immagini: una composizione di blocchi pieni, diversa per ognuno.
+const arts = [
+  { bg: "bg-oliva", a: "top-[14%] left-[10%] right-[10%] bottom-0 rounded-t-[6px] bg-carta", b: "top-[26%] left-[16%] h-2 w-2/5 bg-carta-scura", c: "top-[6%] right-[5%] size-10 rounded-full bg-ocra" },
+  { bg: "bg-inchiostro", a: "top-0 inset-x-0 h-7 bg-carta-scura", b: "top-[22%] right-[6%] w-[46%] h-[60%] rounded-[6px] bg-carta", c: "bottom-[10%] left-[8%] size-14 rounded-full bg-terracotta" },
+  { bg: "bg-terracotta", a: "top-0 left-0 h-3/5 w-2/5 bg-terracotta-chiara", b: "bottom-0 right-[18%] h-1/2 w-1/5 bg-oliva", c: "top-[14%] right-[10%] size-16 rounded-full bg-ocra" },
+];
+
+export function ProjectArt({ index, className = "" }: { index: number; className?: string }) {
+  const art = arts[index % arts.length];
+  return (
+    <div aria-hidden="true" className={`relative overflow-hidden ${art.bg} ${className}`}>
+      <div className={`absolute ${art.a}`} />
+      <div className={`absolute ${art.b}`} />
+      <div className={`absolute ${art.c}`} />
+    </div>
+  );
+}
+
 export const projectImage = (p: Content["projects"][number]) => p.imageUrl ?? p.gallery[0]?.url ?? null;
 
 export function Projects({ content, lang }: Props) {
@@ -137,71 +138,92 @@ export function Projects({ content, lang }: Props) {
   if (content.projects.length === 0) return null;
   const href = (slug: string | null) => (slug ? localePath(lang, `/progetti/${slug}`) : null);
   const featured = content.projects.slice(0, 3);
+  const { n } = split(t.projLabel);
 
   return (
-    <section id="progetti" aria-labelledby="prog-title" className="wrap pb-40">
-      <SectionHead id="prog-title" label={t.projLabel} title={t.projTitle} note={t.projNote} />
+    <section id="progetti" aria-labelledby="prog-title" className={section}>
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-3" data-reveal>
+        <span className="num" aria-hidden="true">
+          {n}
+        </span>
+        <h2 id="prog-title" className="title-l m-0">
+          <Rich text={t.projTitle} />
+        </h2>
+        <p className="quote m-0 text-[17px] md:ml-auto md:max-w-[420px] md:text-right">{t.projNote}</p>
+      </div>
 
-      {/* Raggi annidati: foglio 32 con 16 di margine → immagine con raggio 16. */}
-      <div className="g12 gap-y-6">
+      {/* Raggi annidati: scheda 12 con 8 di margine → immagine con raggio 6. */}
+      <div className={`mt-10 grid gap-6 ${featured.length > 1 ? "md:grid-cols-2" : ""} ${featured.length > 2 ? "lg:grid-cols-3" : ""}`}>
         {featured.map((p, i) => {
           const link = href(p.slug);
           const image = projectImage(p);
           const card = (
             <>
-              {image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={image} alt="" className="h-[260px] w-full rounded-[var(--radius-inner)] object-cover" />
-              ) : (
-                <div aria-hidden="true" className="art h-[260px] rounded-[var(--radius-inner)]" style={{ background: projectArt[i % 3] }} />
-              )}
-              <div className="px-4 pt-6">
-                <p className="label m-0">{[tr(p.kind, lang), p.year].filter(Boolean).join(" · ")}</p>
-                <h3 className="title-m mt-2 mb-0">{p.title}</h3>
-                <p className="mt-3 mb-0 text-slate">{tr(p.summary, lang)}</p>
+              <div className="overflow-hidden rounded-[6px]">
+                {image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={image} alt="" className="card-art block aspect-[16/10] w-full object-cover" />
+                ) : (
+                  <ProjectArt index={i} className="card-art aspect-[16/10]" />
+                )}
+              </div>
+              <div className="flex flex-1 flex-col gap-2 px-4 pt-5 pb-4">
+                <p className="label m-0 !text-terracotta">{[tr(p.kind, lang), p.year].filter(Boolean).join(" · ")}</p>
+                <h3 className="display m-0 text-[clamp(28px,2.4vw,34px)] leading-[1.08] font-bold">{p.title}</h3>
+                <p className="m-0 text-tenue">{tr(p.summary, lang)}</p>
                 {link && (
-                  <span className="link-arrow mt-5 inline-flex min-h-11 items-center gap-2 font-medium text-iris">
+                  <span className="ui mt-auto inline-flex min-h-11 items-center gap-2 pt-2 text-[14px] font-semibold text-terracotta">
                     {t.readCase} <span aria-hidden="true" className="arrow">→</span>
                   </span>
                 )}
               </div>
             </>
           );
-          const cls = `sheet ${projectSlots[i]} block rounded-[var(--radius-sheet)] bg-cloud px-4 pt-4 pb-8 text-ink no-underline shadow-[var(--shadow-card)] hover:text-ink`;
+          const cls = "card flex flex-col bg-carta p-2 text-inchiostro no-underline hover:text-inchiostro";
           return link ? (
-            <Link key={p.id} href={link} data-tilt className={cls}>
+            <Link key={p.id} href={link} className={cls} data-reveal style={{ "--d": i } as React.CSSProperties}>
               {card}
             </Link>
           ) : (
-            <article key={p.id} data-tilt className={cls}>
+            <article key={p.id} className={cls} data-reveal style={{ "--d": i } as React.CSSProperties}>
               {card}
             </article>
           );
         })}
       </div>
 
-      <div className="mt-24">
-        <p className="label m-0 mb-4" data-reveal>
+      <div className="mt-16" data-reveal>
+        <p className="label m-0 mb-3">
           {t.allProjects} · {content.projects.length}
         </p>
-        <ol className="m-0 list-none border-t border-haze p-0">
-          {content.projects.map((p, i) => {
+        <ol className="m-0 list-none border-t border-inchiostro p-0">
+          {content.projects.map((p) => {
             const link = href(p.slug);
-            return (
-              <li key={p.id} data-reveal style={{ "--d": i } as React.CSSProperties} className="border-b border-haze">
-                {/* Telefono: anno e titolo, sotto i dettagli e il pulsante a tutta larghezza. Desktop: una riga. */}
-                <div className="spot grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-3 rounded-[var(--radius-card)] py-6 md:-mx-6 md:grid-cols-[4rem_minmax(0,1fr)_auto] md:items-center md:gap-x-8 md:px-6">
-                  <span className="display text-[20px] font-light text-slate">{p.year ?? "—"}</span>
-                  <span className="min-w-0">
-                    <span className="title-m block text-[clamp(22px,1.8vw,26px)]">{p.title}</span>
-                    <span className="label mt-1 block text-pretty">{[tr(p.kind, lang), ...p.technologies].filter(Boolean).join(" · ")}</span>
+            const inner = (
+              <>
+                <span className="display text-[18px] font-bold text-terracotta tabular-nums">{p.year ?? "—"}</span>
+                <span className="min-w-0">
+                  <span className="title-m block">{p.title}</span>
+                  <span className="caption mt-0.5 block text-pretty">{[tr(p.kind, lang), ...p.technologies].filter(Boolean).join(" · ")}</span>
+                </span>
+                {link && (
+                  <span className="ui hidden items-center gap-2 text-[14px] font-semibold text-terracotta md:inline-flex">
+                    {t.readCase} <span aria-hidden="true" className="arrow">→</span>
                   </span>
-                  {link && (
-                    <Link href={link} data-magnetic className="ghost col-span-2 h-12 px-5 text-[15px] md:col-span-1">
-                      {t.readCase} <span aria-hidden="true" className="arrow">→</span>
-                    </Link>
-                  )}
-                </div>
+                )}
+              </>
+            );
+            const cls =
+              "row grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-x-4 py-5 text-inchiostro no-underline hover:text-inchiostro md:grid-cols-[4rem_minmax(0,1fr)_auto] md:items-center md:gap-x-8 md:px-3";
+            return (
+              <li key={p.id} className="border-b border-filo">
+                {link ? (
+                  <Link href={link} className={cls}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <div className={cls}>{inner}</div>
+                )}
               </li>
             );
           })}
@@ -211,108 +233,101 @@ export function Projects({ content, lang }: Props) {
   );
 }
 
-const skillSize = ["", "text-[clamp(24px,2.2vw,32px)]", "text-[clamp(32px,3.9vw,56px)]", "text-[clamp(40px,5.6vw,80px)]"];
-const skillColor = ["", "text-slate", "text-iris", "text-ink"];
+// Tre livelli, una sola scala: la barra si riempie e si scalda.
+const bar = ["", "w-2/5 bg-[color-mix(in_srgb,var(--color-terracotta)_40%,transparent)]", "w-3/4 bg-terracotta", "w-full bg-terracotta"];
 
 export function Skills({ content, lang }: Props) {
   const t = ui[lang];
   if (content.skills.length === 0) return null;
+  const used = [...new Set(content.skills.map((s) => s.level || 2))].sort((a, b) => b - a);
   return (
-    <section id="competenze" aria-labelledby="comp-title" className="wrap pb-40">
-      <div className="g12 gap-y-12">
-        <div className="c1-4">
-          <p className="label m-0 mb-6" data-reveal>
-            {t.skillsLabel}
-          </p>
-          <h2 id="comp-title" className="title-l m-0" data-words>
-            <RevealWords text={t.skillsTitle} />
-          </h2>
-          <ul className="label m-0 mt-10 flex list-none flex-col gap-3 p-0">
-            {[3, 2, 1].map((level) => (
-              <li key={level} className="flex items-center gap-3">
-                <span aria-hidden="true" className={`h-px w-6 ${["", "bg-slate", "bg-iris", "bg-ink"][level]}`} />
-                {t.levels[level - 1]}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <ul className="c5-12 display m-0 flex list-none flex-wrap items-baseline gap-x-6 gap-y-2 p-0 leading-[1.12] font-light tracking-[-0.02em]">
-          {content.skills.map((s, i) => (
-            <li
-              key={s.id}
-              data-reveal
-              style={{ "--d": i % 6 } as React.CSSProperties}
-              className={`${skillSize[s.size] ?? skillSize[2]} ${skillColor[s.level] ?? skillColor[2]} ${s.accent ? "accent" : ""}`}
-            >
-              <span className="skill">{s.name}</span>
-              <span className="sr-only"> — {t.levels[(s.level || 2) - 1]}</span>
+    <section id="competenze" aria-labelledby="comp-title" className={`${section} g12 gap-y-10`}>
+      <Chapter id="comp-title" label={t.skillsLabel} title={t.skillsTitle}>
+        <ul className="caption m-0 mt-3 flex list-none flex-col gap-2 p-0">
+          {used.map((level) => (
+            <li key={level} className="flex items-center gap-3">
+              <span aria-hidden="true" className="relative h-2 w-8 overflow-hidden rounded-[2px] bg-carta-scura">
+                <span className={`absolute inset-y-0 left-0 ${bar[level]}`} />
+              </span>
+              {t.levels[level - 1]}
             </li>
           ))}
         </ul>
-      </div>
+      </Chapter>
+      <ul className="c5-12 m-0 grid list-none grid-cols-2 gap-x-6 self-start border-t border-inchiostro p-0 md:grid-cols-3">
+        {content.skills.map((s, i) => (
+          <li key={s.id} data-reveal style={{ "--d": i % 6 } as React.CSSProperties} className="flex flex-col gap-2.5 border-b border-filo py-4">
+            <span className="text-[17px] leading-6 font-semibold">{s.name}</span>
+            <span aria-hidden="true" className="relative h-1.5 overflow-hidden rounded-[2px] bg-carta-scura">
+              <span className={`absolute inset-y-0 left-0 ${bar[s.level] ?? bar[2]}`} />
+            </span>
+            <span className="sr-only">{t.levels[(s.level || 2) - 1]}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-// Studi come linea del tempo: completati pieni, in corso con l'anello, in programma tratteggiati.
+// Studi: completati e in corso con il filo pieno, in programma con il filo tratteggiato terracotta.
 export function Studies({ content, lang }: Props) {
   const t = ui[lang];
   if (content.education.length === 0 && content.certifications.length === 0) return null;
   return (
-    <section id="studi" aria-labelledby="studi-title" className="wrap pb-40">
-      <SectionHead id="studi-title" label={t.eduLabel} title={t.eduTitle} />
-      <ol className="relative m-0 list-none p-0 md:ml-[calc(100%/3)]">
-        <span aria-hidden="true" className="absolute top-2 bottom-2 left-[7px] w-px bg-haze-strong" />
-        {content.education.map((e, i) => {
-          const planned = e.status === "in_programma";
-          const current = e.status === "in_corso";
-          return (
-            <li key={e.id} data-reveal style={{ "--d": i } as React.CSSProperties} className="relative pb-10 pl-12 last:pb-0">
-              <span
-                aria-hidden="true"
-                className={`absolute top-2 left-0 size-[15px] rounded-full border ${
-                  planned
-                    ? "border-dashed border-aura bg-mist"
-                    : current
-                      ? "border-iris bg-cloud shadow-[0_0_0_5px_color-mix(in_srgb,var(--color-aura)_30%,transparent)]"
-                      : "border-iris bg-iris"
-                }`}
-              />
-              {/* Raggi annidati: scheda 24 con 32 di margine interno, nessun elemento annidato negli angoli. */}
-              <div
-                className={`rounded-[var(--radius-card)] p-8 ${
-                  planned ? "border border-dashed border-haze-strong bg-transparent" : "bg-glass shadow-[0_30px_60px_-40px_rgb(61_79_184/0.3)]"
-                }`}
-              >
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className={`rounded-full px-3 py-1 text-[12px] ${planned ? "border border-dashed border-aura text-iris" : current ? "bg-iris text-cloud" : "border border-haze text-slate"}`}>
-                    {t.statuses[e.status] ?? e.status}
+    <section id="studi" aria-labelledby="studi-title" className={`${section} g12 gap-y-10`}>
+      <Chapter id="studi-title" label={t.eduLabel} title={t.eduTitle} />
+      <div className="c5-12 flex flex-col gap-10">
+        {content.education.length > 0 && (
+          <ol className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
+            {content.education.map((e, i) => {
+              const planned = e.status === "in_programma";
+              const current = e.status === "in_corso";
+              return (
+                <li
+                  key={e.id}
+                  data-reveal
+                  style={{ "--d": i } as React.CSSProperties}
+                  className={`flex flex-col gap-2 rounded-[12px] p-6 ${planned ? "border border-dashed border-terracotta" : "border border-filo"}`}
+                >
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className={`label flex items-center gap-2 ${planned ? "!text-terracotta" : current ? "!text-oliva" : ""}`}>
+                      <span aria-hidden="true" className={`size-2 rounded-full ${planned ? "border border-terracotta" : current ? "bg-oliva" : "bg-tenue"}`} />
+                      {t.statuses[e.status] ?? e.status}
+                    </span>
+                    <span className="caption">{[e.startYear, e.endYear].filter(Boolean).join(" — ")}</span>
+                  </div>
+                  <h3 className="display m-0 text-[clamp(24px,2vw,28px)] leading-[1.1] font-bold">
+                    <Rich text={tr(e.title, lang)} accentClass="" />
+                  </h3>
+                  <p className="caption m-0">{[e.school, e.city].filter(Boolean).join(", ")}</p>
+                  {e.description && <p className="m-0 mt-1">{tr(e.description, lang)}</p>}
+                </li>
+              );
+            })}
+          </ol>
+        )}
+        {content.certifications.length > 0 && (
+          <div data-reveal>
+            <p className="label m-0 mb-3">{t.certifications}</p>
+            <ul className="m-0 list-none border-t border-inchiostro p-0">
+              {content.certifications.map((c) => (
+                <li key={c.id} className="flex flex-wrap items-baseline justify-between gap-4 border-b border-filo py-4">
+                  <span className="font-semibold">
+                    {c.url ? (
+                      <a href={c.url} className="plain" target="_blank" rel="noopener">
+                        {c.name} ↗
+                      </a>
+                    ) : (
+                      c.name
+                    )}
                   </span>
-                  <span className="label">{[e.startYear, e.endYear].filter(Boolean).join(" — ")}</span>
-                </div>
-                <h3 className="title-m mt-4 mb-0">
-                  <Rich text={tr(e.title, lang)} accentClass="" />
-                </h3>
-                <p className="mt-2 mb-0 text-iris">{[e.school, e.city].filter(Boolean).join(", ")}</p>
-                {e.description && <p className="mt-3 mb-0 text-slate">{tr(e.description, lang)}</p>}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-      {content.certifications.length > 0 && (
-        <div className="mt-16 md:ml-[calc(100%/3)]" data-reveal>
-          <p className="label m-0 mb-4">{t.certifications}</p>
-          <ul className="m-0 list-none border-t border-haze p-0">
-            {content.certifications.map((c) => (
-              <li key={c.id} className="flex flex-wrap items-baseline justify-between gap-4 border-b border-haze py-4">
-                <span className="font-medium">{c.url ? <a href={c.url} className="plain" target="_blank" rel="noopener">{c.name} ↗</a> : c.name}</span>
-                <span className="label">{[c.issuer, c.issuedOn?.slice(0, 4)].filter(Boolean).join(" · ")}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+                  <span className="caption">{[c.issuer, c.issuedOn?.slice(0, 4)].filter(Boolean).join(" · ")}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
     </section>
   );
 }
@@ -321,32 +336,20 @@ export function Faq({ content, lang }: Props) {
   const t = ui[lang];
   if (content.faqs.length === 0) return null;
   return (
-    <section id="faq" aria-labelledby="faq-title" className="wrap pb-[200px]">
-      <div className="g12 gap-y-8">
-        <div className="c1-4">
-          <p className="label m-0 mb-6" data-reveal>
-            {t.faqLabel}
-          </p>
-          <h2 id="faq-title" className="title-l m-0" data-words>
-            <RevealWords text={t.faqTitle} />
-          </h2>
-        </div>
-        <div className="c5-12 border-t border-haze-strong">
-          {content.faqs.map((f, i) => (
-            <details key={f.id} open={i === 0} className="group border-b border-haze-strong">
-              <summary className="display flex min-h-20 items-center justify-between gap-6 text-[clamp(20px,1.7vw,24px)] transition-colors hover:text-iris">
-                {tr(f.question, lang)}
-                <span
-                  aria-hidden="true"
-                  className="plus grid size-10 flex-none place-items-center rounded-full border border-haze-strong font-sans text-[22px] font-light"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="mt-0 mb-8 max-w-[620px] text-slate">{tr(f.answer, lang)}</p>
-            </details>
-          ))}
-        </div>
+    <section id="faq" aria-labelledby="faq-title" className={`${section} g12 gap-y-10`}>
+      <Chapter id="faq-title" label={t.faqLabel} title={t.faqTitle} />
+      <div className="c5-12 border-t border-inchiostro">
+        {content.faqs.map((f, i) => (
+          <details key={f.id} open={i === 0} className="group border-b border-filo">
+            <summary className="title-m flex min-h-20 items-center justify-between gap-6 transition-colors hover:text-terracotta">
+              {tr(f.question, lang)}
+              <span aria-hidden="true" className="plus ui grid size-10 flex-none place-items-center rounded-[6px] border border-filo text-[22px] font-normal">
+                +
+              </span>
+            </summary>
+            <p className="mt-0 mb-8 max-w-[640px]">{tr(f.answer, lang)}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

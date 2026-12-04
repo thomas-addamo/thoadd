@@ -7,8 +7,8 @@ import { descriptions, pageMetadata } from "./seo";
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4F6FB" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A0C14" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F1E6" },
+    { media: "(prefers-color-scheme: dark)", color: "#1D1713" },
   ],
 };
 

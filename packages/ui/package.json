@@ -9,6 +9,7 @@
     "./monogram": "./src/monogram.tsx",
     "./theme": "./src/theme.tsx",
     "./icon.svg": "./src/icon.svg",
+    "./logo-paths": "./src/logo-paths.ts",
     "./theme-script": "./src/theme-script.ts"
   },
   "peerDependencies": {

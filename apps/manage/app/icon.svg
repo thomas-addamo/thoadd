@@ -1,28 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <style>
-    .bg { fill: url(#sky); }
-    .mark { stroke: #111318; }
+    .brick { fill: #a84a28; }
+    .ta { fill: #f7f1e6; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: url(#night); }
-      .mark { stroke: #eef1f8; }
+      .brick { fill: #e48a62; }
+      .ta { fill: #1d1713; }
     }
   </style>
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" />
-      <stop offset="0.45" stop-color="#dce3f7" />
-      <stop offset="1" stop-color="#8fa6e0" />
-    </linearGradient>
-    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0e1220" />
-      <stop offset="0.6" stop-color="#1d2648" />
-      <stop offset="1" stop-color="#3f54a0" />
-    </linearGradient>
-  </defs>
-  <rect class="bg" width="64" height="64" rx="16" />
-  <g class="mark" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(8 8) scale(1.5)">
-    <path d="M13 27 L21 5 L29 27" />
-    <path d="M3 13 H23.9" />
-    <path d="M10.5 13 V27" />
-  </g>
+  <rect class="brick" width="64" height="64" rx="6"/>
+  <circle cx="52.8" cy="11.2" r="4.7" fill="#b8862a"/>
+  <path class="ta" transform="translate(6.1 58.3) scale(0.0407)" d="M268 13Q175 13 131.0 -36.5Q87 -86 87 -195V-402H12L15 -527H69Q101 -528 117.5 -537.0Q134 -546 138 -571L151 -645H242V-528H369V-397H242V-202Q242 -168 258.5 -152.0Q275 -136 309 -136Q328 -136 345.0 -140.0Q362 -144 373 -151V-2Q341 8 314.5 10.5Q288 13 268 13ZM522.0 14Q478.0 14 444.0 -3.5Q410.0 -21 391.0 -54.5Q372.0 -88 372.0 -136Q372.0 -181 389.5 -210.5Q407.0 -240 440.5 -257.5Q474.0 -275 521.0 -286.5Q568.0 -298 628.0 -307Q657.0 -312 676.5 -316.5Q696.0 -321 706.0 -331.0Q716.0 -341 716.0 -360Q716.0 -385 698.0 -403.0Q680.0 -421 640.0 -421Q612.0 -421 589.5 -411.0Q567.0 -401 551.0 -382.0Q535.0 -363 527.0 -336L385.0 -378Q398.0 -420 421.5 -451.0Q445.0 -482 478.0 -502.5Q511.0 -523 553.5 -532.5Q596.0 -542 644.0 -542Q724.0 -542 774.5 -516.5Q825.0 -491 849.5 -437.5Q874.0 -384 874.0 -300V-219Q874.0 -183 875.5 -146.5Q877.0 -110 879.5 -73.5Q882.0 -37 886.0 0H744.0Q740.0 -23 736.0 -55.5Q732.0 -88 730.0 -122H711.0Q697.0 -84 670.5 -52.5Q644.0 -21 606.5 -3.5Q569.0 14 522.0 14ZM595.0 -100Q613.0 -100 631.5 -106.5Q650.0 -113 667.0 -124.5Q684.0 -136 698.0 -153.0Q712.0 -170 719.0 -190L717.0 -269L739.0 -264Q720.0 -252 697.0 -245.0Q674.0 -238 650.5 -234.0Q627.0 -230 604.5 -225.5Q582.0 -221 564.5 -214.0Q547.0 -207 537.0 -195.0Q527.0 -183 527.0 -162Q527.0 -134 546.0 -117.0Q565.0 -100 595.0 -100Z"/>
 </svg>

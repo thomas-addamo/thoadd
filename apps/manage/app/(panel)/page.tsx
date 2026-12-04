@@ -34,7 +34,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
       <PageTitle title="Panoramica" note="Controlla la bozza nell'anteprima, poi pubblicala su thoadd.com." />
       <Notice ok={ok} error={errore} />
 
-      <section className="mb-8 flex flex-col gap-5 rounded-[var(--radius-sheet)] bg-cloud p-6 shadow-[var(--shadow-sheet)] md:flex-row md:items-center md:p-8">
+      <section className="mb-8 flex flex-col gap-5 rounded-[12px] border border-filo bg-carta p-6 md:flex-row md:items-center md:p-8">
         <div className="flex-1">
           <p className="m-0 text-[13px] text-slate">Online su thoadd.com</p>
           <p className="font-display mt-1 mb-0 text-[24px]">
@@ -51,7 +51,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <form action={publish}>
           <ConfirmButton
             message="Pubblicare la bozza attuale su thoadd.com?"
-            className="inline-flex h-14 items-center rounded-full bg-pill px-7 font-medium text-pill-ink transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-pill)]"
+            className="inline-flex h-14 items-center rounded-[6px] bg-pill px-7 font-medium text-pill-ink transition hover:bg-terracotta"
           >
             Pubblica
           </ConfirmButton>
@@ -64,13 +64,13 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           { label: "Ultimi 30 giorni", value: lastMonth.n },
           { label: "In inglese", value: english.n },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-[var(--radius-card)] bg-cloud p-6 shadow-[var(--shadow-sheet)]">
+          <div key={stat.label} className="rounded-[12px] border border-filo bg-carta p-6">
             <p className="m-0 text-[13px] text-slate">{stat.label}</p>
-            <p className="font-display mt-1 mb-0 text-[40px] leading-none font-light">{stat.value}</p>
+            <p className="font-display mt-1 mb-0 text-[40px] leading-none font-extrabold">{stat.value}</p>
           </div>
         ))}
         {current && !current.pdf && (
-          <p className="col-span-full m-0 rounded-2xl bg-dawn px-5 py-3 text-[15px]">
+          <p className="col-span-full m-0 rounded-[12px] bg-dawn px-5 py-3 text-[15px]">
             La versione online non ha ancora il PDF: premi Pubblica per crearlo.
           </p>
         )}
@@ -78,38 +78,38 @@ export default async function Overview({ searchParams }: { searchParams: Promise
 
       <section className="mb-8">
         <div className="mb-3 flex items-center justify-between gap-4">
-          <h2 className="font-display m-0 text-[24px] font-normal">Anteprima della bozza</h2>
-          <div className="flex rounded-full border border-haze bg-glass p-1 text-[13px]">
+          <h2 className="font-display m-0 text-[24px] font-bold tracking-[-0.03em]">Anteprima della bozza</h2>
+          <div className="flex rounded-[6px] border border-haze bg-glass p-1 text-[13px]">
             {(["it", "en"] as const).map((code) => (
               <a
                 key={code}
                 href={`/?lingua=${code}`}
                 aria-current={code === lang ? "true" : undefined}
-                className={`grid h-9 min-w-11 place-items-center rounded-full no-underline ${code === lang ? "bg-cloud font-medium text-ink shadow-sm" : "text-slate"}`}
+                className={`grid h-9 min-w-11 place-items-center rounded-[6px] no-underline ${code === lang ? "bg-carta-scura font-semibold text-ink" : "text-slate"}`}
               >
                 {code.toUpperCase()}
               </a>
             ))}
           </div>
         </div>
-        <div className="overflow-hidden rounded-[var(--radius-sheet)] border border-haze bg-cloud shadow-[var(--shadow-sheet)]">
+        <div className="overflow-hidden rounded-[var(--radius-sheet)] border border-haze bg-cloud">
           <iframe src={previewUrl} title="Anteprima di thoadd.com con la bozza" className="block h-[70vh] w-full" />
         </div>
       </section>
 
       {versions.length > 0 && (
         <section>
-          <h2 className="font-display mt-0 mb-3 text-[24px] font-normal">Versioni pubblicate</h2>
-          <ol className="m-0 list-none divide-y divide-haze rounded-[var(--radius-card)] bg-cloud p-0 shadow-[var(--shadow-sheet)]">
+          <h2 className="font-display mt-0 mb-3 text-[24px] font-bold tracking-[-0.03em]">Versioni pubblicate</h2>
+          <ol className="m-0 list-none divide-y divide-haze rounded-[12px] border border-filo bg-carta p-0">
             {versions.map((v) => (
               <li key={v.id} className="flex min-h-14 items-center gap-4 px-5">
                 <span className="flex-1 text-[15px]">
                   Versione {v.id} · {when(v.publishedAt)}
-                  {v.id === current?.id && <span className="ml-2 rounded-full bg-mist px-2.5 py-1 text-[12px] text-iris">online</span>}
+                  {v.id === current?.id && <span className="ml-2 rounded-[6px] bg-mist px-2.5 py-1 text-[12px] text-iris">online</span>}
                 </span>
                 {v.id !== current?.id && (
                   <form action={restoreVersion.bind(null, v.id)}>
-                    <ConfirmButton message={`Rimettere online la versione ${v.id}?`} className="h-9 rounded-full border border-haze px-3.5 text-[13px] hover:border-iris">
+                    <ConfirmButton message={`Rimettere online la versione ${v.id}?`} className="h-9 rounded-[6px] border border-haze px-3.5 text-[13px] hover:border-iris">
                       Ripristina
                     </ConfirmButton>
                   </form>

@@ -1,31 +1,25 @@
-import localFont from "next/font/local";
-import { Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, Source_Serif_4 } from "next/font/google";
 
-export const clash = localFont({
-  src: [
-    { path: "../fonts/ClashDisplay-Light.otf", weight: "300" },
-    { path: "../fonts/ClashDisplay-Regular.otf", weight: "400" },
-    { path: "../fonts/ClashDisplay-Medium.otf", weight: "500" },
-  ],
-  variable: "--font-clash",
-  display: "swap",
-});
-
-export const general = localFont({
-  src: [
-    { path: "../fonts/GeneralSans-Regular.otf", weight: "400" },
-    { path: "../fonts/GeneralSans-Medium.otf", weight: "500" },
-  ],
-  variable: "--font-general",
-  display: "swap",
-});
-
-export const instrument = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
+// I tre caratteri di Fornace: titoli, testo, etichette.
+export const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  axes: ["opsz"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-export const fontVariables = `${clash.variable} ${general.variable} ${instrument.variable}`;
+export const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-source-serif",
+  display: "swap",
+});
+
+export const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+export const fontVariables = `${bricolage.variable} ${sourceSerif.variable} ${dmSans.variable}`;

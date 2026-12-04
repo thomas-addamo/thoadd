@@ -9,6 +9,7 @@
   "dependencies": {
     "@react-pdf/renderer": "^4.9.0",
     "@thoadd/db": "workspace:*",
+    "@thoadd/ui": "workspace:*",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-import { Monogram } from "@thoadd/ui/monogram";
+import { Mark } from "@thoadd/ui/monogram";
 import { ThemeToggle } from "@thoadd/ui/theme";
 import { SidebarNav } from "@/components/sidebar-nav";
 import { requireSession } from "@/lib/session";
@@ -13,13 +13,13 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   ];
 
   return (
-    <div className="min-h-svh bg-[var(--t-sky)] bg-fixed md:grid md:grid-cols-[260px_1fr]">
-      <aside className="sticky top-0 z-10 flex flex-col gap-6 border-b border-haze bg-glass p-4 backdrop-blur-xl md:h-svh md:border-r md:border-b-0 md:p-6">
+    <div className="min-h-svh bg-carta md:grid md:grid-cols-[260px_1fr]">
+      <aside className="sticky top-0 z-10 flex flex-col gap-6 border-b border-haze bg-carta p-4 md:h-svh md:border-r md:border-b-0 md:bg-carta-scura md:p-6">
         <div className="flex items-center justify-between gap-3">
           <a href="/" className="flex items-center gap-3 text-ink no-underline">
-            <Monogram size={28} />
-            <span className="font-display text-[17px]">
-              manage<em className="font-serif font-normal text-iris">.thoadd</em>
+            <Mark size={28} />
+            <span className="font-display text-[20px] font-extrabold tracking-[-0.05em]">
+              manage<span className="text-terracotta">.</span>
             </span>
           </a>
           <div className="flex items-center gap-3 text-[13px] md:hidden">
@@ -28,7 +28,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
               Sito ↗
             </a>
             <form action="/api/auth/logout" method="post">
-              <button type="submit" className="rounded-full border border-haze px-3 py-1.5 text-ink">
+              <button type="submit" className="rounded-[6px] border border-haze px-3 py-1.5 text-ink">
                 Esci
               </button>
             </form>
@@ -44,7 +44,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </div>
           <form action="/api/auth/logout" method="post" className="flex items-center justify-between gap-2">
             <span>@{session.login}</span>
-            <button type="submit" className="rounded-full border border-haze px-3 py-1.5 text-ink hover:bg-cloud">
+            <button type="submit" className="rounded-[6px] border border-haze px-3 py-1.5 text-ink hover:bg-cloud">
               Esci
             </button>
           </form>

@@ -4,66 +4,71 @@ import { homePath, localePath, ui, type Lang } from "@/lib/i18n";
 import { DownloadCv } from "./download-cv";
 import { Rich } from "./rich";
 
+// Il footer è la copertina finale: un blocco pieno di terracotta con il CV,
+// i contatti e il nome gigante che sale dal bordo.
 export function Footer({ content, lang, onHome = true }: { content: Content; lang: Lang; onHome?: boolean }) {
   const t = ui[lang];
   const { profile: me, links, cv } = content;
   const anchor = (id: string) => (onHome ? `#${id}` : `${homePath(lang)}#${id}`);
+  const link = "ui flex min-h-9 w-fit items-center text-[15px] text-su-terracotta underline decoration-[color-mix(in_srgb,currentColor_40%,transparent)] underline-offset-4 hover:text-su-terracotta hover:decoration-current";
 
   return (
-    <footer id="contatti" aria-labelledby="footer-title" className="relative overflow-hidden pt-10">
-      <div className="wrap">
-        <div className="g12 items-center gap-y-12">
-          <div className="c1-3 flex flex-col gap-1" data-reveal>
-            <p className="m-0 mb-2 text-[13px] text-ink">{t.contacts}</p>
-            {me.email && (
-              <a href={`mailto:${me.email}`} className="plain flex min-h-8 w-fit items-center font-medium">
-                {me.email}
-              </a>
-            )}
-            {links.map((l) => (
-              <a key={l.id} href={l.url} className="plain flex min-h-8 w-fit items-center" rel="me noopener" target="_blank">
-                {l.label ?? l.kind} <span aria-hidden="true">&nbsp;↗</span>
-              </a>
-            ))}
+    <footer id="contatti" aria-labelledby="footer-title" className="relative overflow-hidden bg-terracotta text-su-terracotta">
+      <div className="wrap pt-[clamp(56px,7vw,96px)]">
+        <div className="g12 gap-y-12">
+          <div className="c1-6 flex flex-col items-start gap-5" data-reveal>
+            <p className="label m-0 !text-[var(--t-su-terracotta-tenue)]">{t.cvCardKicker}</p>
+            <h2 id="footer-title" className="display m-0 text-[clamp(40px,4.6vw,68px)] leading-[0.98] tracking-[-0.045em]">
+              <Rich text={t.cvCardTitle} accentClass="!text-su-terracotta underline decoration-ocra decoration-[0.08em] underline-offset-[0.12em]" />
+            </h2>
+            <DownloadCv cv={cv} lang={lang} label={t.downloadCv} className="mt-2 h-12 !bg-su-terracotta px-6 text-[15px] !text-terracotta hover:!bg-inchiostro hover:!text-carta" />
           </div>
 
-          {/* La CTA firma: "Scarica CV" tra due cornici di puntini, come nel riferimento Equal. */}
-          <div className="c4-9 flex items-stretch gap-4" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
-            <div aria-hidden="true" className="dots hide-m flex-1 rounded-[var(--radius-card)] [mask-image:linear-gradient(90deg,transparent,#000_70%)]" />
-            <div className="flex-none rounded-[var(--radius-sheet)] border border-haze bg-glass p-10 text-center shadow-[0_40px_80px_-40px_rgb(61_79_184/0.45)] backdrop-blur-md max-md:flex-1">
-              <p className="m-0 text-[13px] text-ink">{t.cvCardKicker}</p>
-              <h2 id="footer-title" className="display mt-3 mb-7 text-[clamp(32px,2.8vw,40px)] leading-[1.05] font-light tracking-[-0.02em]">
-                <Rich text={t.cvCardTitle} accentClass="" />
-              </h2>
-              <span data-magnetic className="inline-flex">
-                <DownloadCv cv={cv} lang={lang} label={t.downloadCv} className="h-14 px-7" />
-              </span>
+          <div className="c7-12 grid grid-cols-2 gap-6" data-reveal style={{ "--d": 1 } as React.CSSProperties}>
+            <div className="flex flex-col gap-1">
+              <p className="label m-0 mb-2 !text-[var(--t-su-terracotta-tenue)]">{t.contacts}</p>
+              {me.email && (
+                <a href={`mailto:${me.email}`} className={link}>
+                  {me.email}
+                </a>
+              )}
+              {links.map((l) => (
+                <a key={l.id} href={l.url} className={link} rel="me noopener" target="_blank">
+                  {l.label ?? l.kind} <span aria-hidden="true">&nbsp;↗</span>
+                </a>
+              ))}
             </div>
-            <div aria-hidden="true" className="dots hide-m flex-1 rounded-[var(--radius-card)] [mask-image:linear-gradient(270deg,transparent,#000_70%)]" />
+            <nav aria-label={t.footerNav} className="flex flex-col gap-1">
+              <p className="label m-0 mb-2 !text-[var(--t-su-terracotta-tenue)]">{t.page}</p>
+              <a href={anchor("profilo")} className={link}>
+                {t.nav.profilo}
+              </a>
+              <a href={anchor("progetti")} className={link}>
+                {t.nav.progetti}
+              </a>
+              <Link href={localePath(lang, "/copyright")} className={link}>
+                {t.copyright}
+              </Link>
+              <Link href={localePath(lang, "/privacy")} className={link}>
+                {t.privacy}
+              </Link>
+            </nav>
           </div>
-
-          <nav aria-label={t.footerNav} className="c10-12 flex flex-col gap-1 md:items-end" data-reveal style={{ "--d": 2 } as React.CSSProperties}>
-            <p className="m-0 mb-2 text-[13px] text-ink">{t.page}</p>
-            <a href={anchor("profilo")} className="plain flex min-h-8 w-fit items-center">{t.nav.profilo}</a>
-            <a href={anchor("progetti")} className="plain flex min-h-8 w-fit items-center">{t.nav.progetti}</a>
-            <Link href={localePath(lang, "/copyright")} className="plain flex min-h-8 w-fit items-center">{t.copyright}</Link>
-            <Link href={localePath(lang, "/privacy")} className="plain flex min-h-8 w-fit items-center">{t.privacy}</Link>
-          </nav>
         </div>
 
-        <div className="mt-[72px] flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-haze py-4 text-[13px] text-ink">
+        <div className="ui mt-[clamp(48px,6vw,80px)] flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-[color-mix(in_srgb,var(--t-su-terracotta)_30%,transparent)] py-4 text-[13px] text-[var(--t-su-terracotta-tenue)]">
           <span>
             © {new Date().getFullYear()} {me.fullName}. {t.rights}
           </span>
-          <span className="text-slate">{t.trademark}</span>
+          <span>{t.trademark}</span>
         </div>
       </div>
 
       <p
         aria-hidden="true"
-        className="wordmark display m-0 mt-2 mb-[calc(-0.1em+env(safe-area-inset-bottom))] text-center text-[clamp(104px,31vw,440px)] leading-none font-light tracking-[-0.05em] whitespace-nowrap select-none [mask-image:linear-gradient(180deg,#000_55%,transparent_100%)] md:mb-[-0.24em] md:[mask-image:linear-gradient(180deg,#000_30%,transparent_92%)]"
+        className="wordmark display m-0 mb-[calc(-0.2em+env(safe-area-inset-bottom))] text-center text-[clamp(112px,27vw,400px)] leading-none tracking-[-0.06em] whitespace-nowrap select-none"
       >
-        thoadd
+        thoadd<span className="text-ocra">.</span>
       </p>
     </footer>
   );

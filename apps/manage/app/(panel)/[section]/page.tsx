@@ -12,7 +12,7 @@ export function generateStaticParams() {
   return sections.map((s) => ({ section: s.slug }));
 }
 
-const small = "grid size-9 place-items-center rounded-full border border-haze bg-cloud text-[15px] text-ink transition hover:border-iris disabled:opacity-30";
+const small = "grid size-9 place-items-center rounded-[6px] border border-haze bg-cloud text-[15px] text-ink transition hover:border-iris disabled:opacity-30";
 
 export default async function SectionPage({
   params,
@@ -40,11 +40,11 @@ export default async function SectionPage({
           const id = row.id as number;
           const visible = row.visible as boolean;
           return (
-            <li key={id} className={`rounded-[var(--radius-card)] bg-cloud shadow-[var(--shadow-sheet)] ${visible ? "" : "opacity-60"}`}>
+            <li key={id} className={`rounded-[12px] border border-filo bg-carta ${visible ? "" : "opacity-60"}`}>
               <details open={query.apri === String(id)}>
                 <summary className="flex min-h-16 items-center gap-3 px-5 py-3">
                   <span className="min-w-0 flex-1 truncate text-[15px] font-medium">{section.summary(row)}</span>
-                  {!visible && <span className="rounded-full bg-mist px-2.5 py-1 text-[12px] text-slate">Nascosto</span>}
+                  {!visible && <span className="rounded-[6px] bg-mist px-2.5 py-1 text-[12px] text-slate">Nascosto</span>}
                   <span className="text-[13px] text-iris">Modifica</span>
                 </summary>
                 <div className="border-t border-haze px-5 pt-5 pb-6">
@@ -65,14 +65,14 @@ export default async function SectionPage({
                   <button type="submit" className={small} disabled={i === rows.length - 1} aria-label="Sposta giù">↓</button>
                 </form>
                 <form action={toggleItem.bind(null, slug, id, !visible)}>
-                  <button type="submit" className="h-9 rounded-full border border-haze bg-cloud px-3.5 text-[13px] text-ink hover:border-iris">
+                  <button type="submit" className="h-9 rounded-[6px] border border-haze bg-cloud px-3.5 text-[13px] text-ink hover:border-iris">
                     {visible ? "Nascondi" : "Mostra"}
                   </button>
                 </form>
                 <form action={deleteItem.bind(null, slug, id)} className="ml-auto">
                   <ConfirmButton
                     message={`Eliminare "${section.summary(row)}"? Non si può annullare.`}
-                    className="h-9 rounded-full px-3.5 text-[13px] text-slate hover:bg-dawn hover:text-ink"
+                    className="h-9 rounded-[6px] px-3.5 text-[13px] text-slate hover:bg-dawn hover:text-ink"
                   >
                     Elimina
                   </ConfirmButton>

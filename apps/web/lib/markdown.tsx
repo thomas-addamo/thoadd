@@ -10,8 +10,8 @@ function inline(text: string): ReactNode[] {
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
     if (m[1]) out.push(<strong key={m.index} className="font-medium">{m[1]}</strong>);
-    else if (m[2]) out.push(<em key={m.index} className="accent text-iris">{m[2]}</em>);
-    else out.push(<a key={m.index} href={m[4]} className="plain text-iris" target="_blank" rel="noopener">{m[3]}</a>);
+    else if (m[2]) out.push(<em key={m.index} className="italic">{m[2]}</em>);
+    else out.push(<a key={m.index} href={m[4]} className="plain" target="_blank" rel="noopener">{m[3]}</a>);
     last = re.lastIndex;
   }
   if (last < text.length) out.push(text.slice(last));

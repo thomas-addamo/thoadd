@@ -2,7 +2,7 @@ import type { Localized } from "@thoadd/db";
 import type { Field } from "@/lib/sections";
 
 const input =
-  "w-full rounded-2xl border border-haze bg-cloud px-4 py-3 text-[15px] text-ink outline-none transition focus:border-iris focus:ring-3 focus:ring-aura/30";
+  "w-full rounded-[12px] border border-haze bg-cloud px-4 py-3 text-[15px] text-ink outline-none transition focus:border-iris focus:ring-3 focus:ring-aura/30";
 
 function Label({ field, htmlFor, suffix }: { field: Field; htmlFor: string; suffix?: string }) {
   return (
@@ -50,7 +50,7 @@ export function FieldInput({ field, value, idPrefix }: { field: Field; value: un
         <div className="flex flex-wrap items-center gap-4">
           {current && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={current} alt="" className="size-20 rounded-2xl object-cover shadow-[inset_0_0_0_1px_var(--color-haze)]" />
+            <img src={current} alt="" className="size-20 rounded-[12px] object-cover shadow-[inset_0_0_0_1px_var(--color-haze)]" />
           )}
           <input type="hidden" name={field.name} value={current ?? ""} />
           <input
@@ -58,7 +58,7 @@ export function FieldInput({ field, value, idPrefix }: { field: Field; value: un
             type="file"
             name={`${field.name}__file`}
             accept="image/jpeg,image/png,image/webp,image/avif"
-            className="text-[14px] file:mr-3 file:h-10 file:rounded-full file:border file:border-haze file:bg-cloud file:px-4 file:text-ink"
+            className="text-[14px] file:mr-3 file:h-10 file:rounded-[6px] file:border file:border-haze file:bg-cloud file:px-4 file:text-ink"
           />
           {current && (
             <label className="flex items-center gap-2 text-[14px] text-slate">
@@ -80,11 +80,11 @@ export function FieldInput({ field, value, idPrefix }: { field: Field; value: un
         {items.length > 0 && (
           <ul className={`m-0 mb-3 list-none p-0 ${gallery ? "grid grid-cols-[repeat(auto-fill,minmax(110px,1fr))] gap-3" : "flex flex-col gap-2"}`}>
             {items.map((item) => (
-              <li key={item.url} className={gallery ? "" : "flex items-center justify-between gap-3 rounded-2xl border border-haze px-4 py-2.5"}>
+              <li key={item.url} className={gallery ? "" : "flex items-center justify-between gap-3 rounded-[12px] border border-haze px-4 py-2.5"}>
                 <input type="hidden" name={`${field.name}__keep`} value={JSON.stringify(item)} />
                 {gallery ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.url} alt="" className="aspect-square w-full rounded-2xl object-cover shadow-[inset_0_0_0_1px_var(--color-haze)]" />
+                  <img src={item.url} alt="" className="aspect-square w-full rounded-[12px] object-cover shadow-[inset_0_0_0_1px_var(--color-haze)]" />
                 ) : (
                   <a href={item.url} target="_blank" rel="noopener" className="truncate text-[14px]">
                     {item.name}
@@ -103,7 +103,7 @@ export function FieldInput({ field, value, idPrefix }: { field: Field; value: un
           multiple
           name={`${field.name}__files`}
           accept={gallery ? "image/jpeg,image/png,image/webp,image/avif" : undefined}
-          className="text-[14px] file:mr-3 file:h-10 file:rounded-full file:border file:border-haze file:bg-cloud file:px-4 file:text-ink"
+          className="text-[14px] file:mr-3 file:h-10 file:rounded-[6px] file:border file:border-haze file:bg-cloud file:px-4 file:text-ink"
         />
         {hint}
       </div>
@@ -176,7 +176,7 @@ export function Fields({ fields, values, idPrefix }: { fields: Field[]; values: 
 
 export function SaveButton({ children = "Salva" }: { children?: React.ReactNode }) {
   return (
-    <button type="submit" className="inline-flex h-12 items-center rounded-full bg-pill px-6 font-medium text-pill-ink transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-pill)]">
+    <button type="submit" className="inline-flex h-12 items-center rounded-[6px] bg-pill px-6 font-medium text-pill-ink transition hover:bg-terracotta">
       {children}
     </button>
   );
@@ -187,7 +187,7 @@ export function Notice({ ok, error }: { ok?: string; error?: string }) {
   return (
     <p
       role={error ? "alert" : "status"}
-      className={`mb-6 rounded-2xl px-5 py-3 text-[15px] ${error ? "bg-dawn text-ink" : "bg-cloud text-ink shadow-[var(--shadow-sheet)]"}`}
+      className={`mb-6 rounded-[12px] px-5 py-3 text-[15px] ${error ? "bg-dawn text-ink" : "border border-filo bg-carta text-ink"}`}
     >
       {error ?? `✓ ${ok}`}
     </p>

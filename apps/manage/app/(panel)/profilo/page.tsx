@@ -14,7 +14,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
     <>
       <PageTitle title="Profilo" note="Nome, presentazione e dati dell'hero e della sezione Profilo." />
       <Notice ok={ok} error={errore} />
-      <form action={saveProfile} className="rounded-[var(--radius-sheet)] bg-cloud p-6 shadow-[var(--shadow-sheet)] md:p-10">
+      <form action={saveProfile} className="rounded-[12px] border border-filo bg-carta p-6 md:p-10">
         <Fields fields={profileFields} values={me ?? {}} idPrefix="profilo" />
         <div className="mt-8 flex justify-end">
           <SaveButton>Salva il profilo</SaveButton>

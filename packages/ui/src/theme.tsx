@@ -36,7 +36,7 @@ export function ThemeToggle({ labels, className = "" }: { labels: { toDark: stri
       onClick={toggle}
       aria-label={dark ? labels.toLight : labels.toDark}
       title={dark ? labels.toLight : labels.toDark}
-      className={`grid size-10 place-items-center rounded-full text-ink transition hover:bg-glass ${className}`}
+      className={`grid size-11 place-items-center rounded-[6px] text-ink transition hover:bg-carta-scura ${className}`}
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {dark ? (

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Monogram } from "@thoadd/ui/monogram";
+import { Mark, Wordmark } from "@thoadd/ui/monogram";
 import { ThemeToggle } from "@thoadd/ui/theme";
 import type { Content } from "@thoadd/db/content";
 import { homePath, ui, type Lang } from "@/lib/i18n";
@@ -67,33 +67,27 @@ export function Header({ lang, cv, github, onHome = true }: { lang: Lang; cv: Co
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${hidden ? "-translate-y-[120%]" : ""}`}
+      className={`fixed inset-x-0 top-0 z-40 border-b bg-carta transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
+        compact ? "border-filo" : "border-transparent"
+      } ${hidden ? "-translate-y-full" : ""}`}
     >
-      <div
-        className={`mx-auto flex items-center justify-between gap-4 transition-all duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
-          compact
-            ? "mt-3 h-16 max-w-[1180px] rounded-full border border-haze bg-glass pr-2 pl-5 shadow-[var(--shadow-sheet)] backdrop-blur-[18px] max-md:mx-3"
-            : "mt-0 h-[72px] max-w-[1440px] border border-transparent px-[clamp(16px,5.6vw,80px)]"
-        }`}
-      >
-        <Link id="site-logo" href={home} aria-label={t.home} className="flex min-h-11 items-center gap-3 text-ink no-underline">
-          <Monogram size={30} />
-          <span className="display hide-m text-[17px] tracking-[0.01em] whitespace-nowrap">Thomas Addamo</span>
+      <div className={`wrap flex items-center justify-between gap-4 transition-[height] duration-500 ${compact ? "h-16" : "h-16 md:h-[76px]"}`}>
+        <Link id="site-logo" href={home} aria-label={t.home} className="flex min-h-11 items-center gap-2.5 text-inchiostro no-underline hover:text-inchiostro">
+          <Mark size={32} />
+          <Wordmark height={21} className="max-[360px]:hidden" />
         </Link>
 
         <nav aria-label={t.sections} className="hide-m flex gap-7">
-          {items.map((item) => (
-            <a key={item.id} className="navlink flex items-center gap-2" href={item.href} aria-current={active === item.id ? "true" : undefined}>
-              <span
-                aria-hidden="true"
-                className={`size-1.5 rounded-full bg-iris transition-all duration-500 ${active === item.id ? "scale-100 opacity-100" : "scale-0 opacity-0"}`}
-              />
+          {items.map((item, i) => (
+            <a key={item.id} className="navlink flex items-baseline gap-1.5" href={item.href} aria-current={active === item.id ? "true" : undefined}>
+              <span aria-hidden="true" className="text-[11px] font-semibold text-terracotta tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Raggi annidati: capsula alta 64 con 8 di margine → pillole alte 48, raggio pieno. */}
         <div className="flex items-center gap-1 md:gap-2">
           <a
             href={github}
@@ -101,30 +95,31 @@ export function Header({ lang, cv, github, onHome = true }: { lang: Lang; cv: Co
             rel="me noopener"
             aria-label={t.github}
             title="GitHub"
-            className="hide-m grid size-10 place-items-center rounded-full text-ink transition hover:bg-glass"
+            className="hide-m grid size-11 place-items-center rounded-[6px] text-inchiostro transition hover:bg-carta-scura hover:text-inchiostro"
           >
             <GitHubIcon />
           </a>
-          <ThemeToggle labels={{ toDark: t.toDark, toLight: t.toLight }} />
+          <ThemeToggle labels={{ toDark: t.toDark, toLight: t.toLight }} className="hide-m" />
           <Link
             href={otherPath}
             hrefLang={other}
             aria-label={`${t.language}: ${other.toUpperCase()}`}
-            className="grid h-10 min-w-11 place-items-center rounded-full border border-haze text-[13px] font-medium text-ink no-underline transition hover:border-haze-strong"
+            className="ui hide-m grid h-11 min-w-11 place-items-center rounded-[6px] text-[12px] font-semibold tracking-[0.08em] text-tenue no-underline transition hover:bg-carta-scura hover:text-inchiostro"
           >
             {other.toUpperCase()}
           </Link>
-          <DownloadCv cv={cv} lang={lang} label={t.downloadCv} className="ml-1 h-12 gap-2 px-4 text-[15px] md:px-5" iconSize={16} compact />
+          <DownloadCv cv={cv} lang={lang} label={t.downloadCv} className="btn-terra ml-1 h-11 gap-2 px-4 text-[14px]" iconSize={16} compact />
           <MobileMenu
             items={items.map(({ id, href, label }) => ({ href, label, active: active === id }))}
             openLabel={t.openMenu}
             closeLabel={t.closeMenu}
             footer={
               <>
-                <a href={github} target="_blank" rel="me noopener" className="ghost h-12 gap-2 px-5 text-[15px]">
+                <a href={github} target="_blank" rel="me noopener" className="flex h-12 flex-1 items-center justify-center gap-2 rounded-[6px] border border-[#6b5a4c] text-[15px] font-semibold text-[#f7f1e6] no-underline">
                   <GitHubIcon /> GitHub
                 </a>
-                <Link href={otherPath} hrefLang={other} className="ghost h-12 px-5 text-[15px]">
+                <ThemeToggle labels={{ toDark: t.toDark, toLight: t.toLight }} className="!size-12 flex-none border border-[#6b5a4c] !text-[#f7f1e6] hover:!bg-[#3a2f26]" />
+                <Link href={otherPath} hrefLang={other} className="flex h-12 flex-1 items-center justify-center rounded-[6px] border border-[#6b5a4c] text-[15px] font-semibold text-[#f7f1e6] no-underline">
                   {other === "en" ? "English" : "Italiano"}
                 </Link>
               </>

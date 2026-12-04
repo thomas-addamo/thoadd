@@ -1,98 +1,84 @@
-/* Token di Atmosfera: stessi nomi del brief e del design.
+/* Token di Fornace: carta, inchiostro e un solo colore che parla, la terracotta.
+   I nomi vecchi (cloud, mist, haze, iris…) restano come alias, così il pannello e
+   le parti non ancora toccate prendono i colori nuovi senza cambiare classi.
    I colori passano da variabili che cambiano con il tema (data-theme su <html>). */
 @theme inline {
-  --color-cloud: var(--t-cloud);
-  --color-mist: var(--t-mist);
-  --color-haze: var(--t-haze);
-  --color-haze-strong: var(--t-haze-strong);
-  --color-aura: var(--t-aura);
-  --color-iris: var(--t-iris);
-  --color-ink: var(--t-ink);
-  --color-slate: var(--t-slate);
-  --color-night: var(--t-night);
-  --color-dawn: var(--t-dawn);
-  --color-glass: var(--t-glass);
-  --color-pill: var(--t-pill);
-  --color-pill-ink: var(--t-pill-ink);
+  --color-carta: var(--t-carta);
+  --color-carta-scura: var(--t-carta-scura);
+  --color-filo: var(--t-filo);
+  --color-filo-forte: var(--t-filo-forte);
+  --color-inchiostro: var(--t-inchiostro);
+  --color-tenue: var(--t-tenue);
+  --color-terracotta: var(--t-terracotta);
+  --color-terracotta-chiara: var(--t-terracotta-chiara);
+  --color-oliva: var(--t-oliva);
+  --color-oliva-chiara: var(--t-oliva-chiara);
+  --color-ocra: var(--t-ocra);
+  /* Testo su un blocco di terracotta: carta di giorno, inchiostro chiaro di notte. */
+  --color-su-terracotta: var(--t-su-terracotta);
 
-  --font-display: var(--font-clash), "Outfit", sans-serif;
-  --font-sans: var(--font-general), "Hanken Grotesk", system-ui, sans-serif;
-  --font-serif: var(--font-instrument), serif;
+  /* Alias dei vecchi nomi. */
+  --color-cloud: var(--t-carta);
+  --color-mist: var(--t-carta);
+  --color-haze: var(--t-filo);
+  --color-haze-strong: var(--t-filo-forte);
+  --color-aura: var(--t-terracotta-chiara);
+  --color-iris: var(--t-terracotta);
+  --color-ink: var(--t-inchiostro);
+  --color-slate: var(--t-tenue);
+  --color-night: var(--t-inchiostro);
+  --color-dawn: var(--t-carta-scura);
+  --color-glass: var(--t-carta);
+  --color-pill: var(--t-inchiostro);
+  --color-pill-ink: var(--t-carta);
 
-  /* Raggi annidati: interno = esterno − spazio tra i bordi (32 − 16 = 16, 24 − 8 = 16…). */
-  --radius-sheet: 32px;
-  --radius-card: 24px;
-  --radius-inner: 16px;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 
-  --shadow-sheet: var(--t-shadow-sheet);
-  --shadow-card: var(--t-shadow-card);
-  --shadow-lift: var(--t-shadow-lift);
-  --shadow-pill: var(--t-shadow-pill);
+  /* Raggi: al massimo 12. Annidati: interno = esterno − spazio tra i bordi (12 − 6 = 6). */
+  --radius-sheet: 12px;
+  --radius-card: 12px;
+  --radius-inner: 6px;
+
+  /* Fornace non usa ombre: restano i nomi, vuoti. */
+  --shadow-sheet: none;
+  --shadow-card: none;
+  --shadow-lift: none;
+  --shadow-pill: none;
 }
 
 :root {
   color-scheme: light;
-  --t-cloud: #ffffff;
-  --t-mist: #f4f6fb;
-  --t-haze: #dde3f3;
-  --t-haze-strong: #c9d2ee;
-  --t-aura: #8fa6e0;
-  --t-iris: #3d4fb8;
-  --t-ink: #111318;
-  --t-slate: #5b6170;
-  --t-night: #0e1016;
-  --t-dawn: #f6e3da;
-  --t-glass: rgb(255 255 255 / 0.6);
-  --t-pill: #0e1016;
-  --t-pill-ink: #ffffff;
-  --t-dots: #bfcbeb;
-  --t-wordmark: rgb(255 255 255 / 0.72);
-  --t-shadow-sheet: 0 30px 60px -40px rgb(61 79 184 / 0.3);
-  --t-shadow-card: 0 50px 100px -50px rgb(61 79 184 / 0.32), 0 2px 6px rgb(61 79 184 / 0.05);
-  --t-shadow-lift: 0 60px 120px -40px rgb(61 79 184 / 0.42), 0 2px 8px rgb(61 79 184 / 0.06);
-  --t-shadow-pill: 0 18px 36px -14px rgb(61 79 184 / 0.55);
-  /* Il cielo: bianco in alto, nebbia pervinca in fondo. */
-  --t-sky:
-    radial-gradient(60% 40% at 100% 2%, rgb(246 227 218 / 0.7), transparent 70%),
-    radial-gradient(50% 30% at 0% 96%, rgb(246 227 218 / 0.55), transparent 70%),
-    linear-gradient(180deg, #fff 0%, #f4f6fb 14%, #f4f6fb 46%, #e9edf9 66%, #dce3f7 80%, #b8c6ec 92%, #8fa6e0 100%);
+  --t-carta: #f7f1e6;
+  --t-carta-scura: #ece2d0;
+  --t-filo: #d9cbb4;
+  --t-filo-forte: #c4b293;
+  --t-inchiostro: #2a211a;
+  --t-tenue: #6b5a4c;
+  --t-terracotta: #a84a28;
+  --t-terracotta-chiara: #f0d6c6;
+  --t-oliva: #56622f;
+  --t-oliva-chiara: #e2e5cf;
+  --t-ocra: #b8862a;
+  --t-su-terracotta: #f7f1e6;
+  --t-su-terracotta-tenue: #f0d6c6;
 }
 
-/* Atmosfera di notte: blu profondo, il pervinca resta la luce. */
+/* Fornace di notte: inchiostro come carta, la terracotta si accende per restare leggibile. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --t-cloud: #121624;
-  --t-mist: #0a0c14;
-  --t-haze: #242a3d;
-  --t-haze-strong: #313952;
-  --t-aura: #8fa6e0;
-  --t-iris: #aab8ff;
-  --t-ink: #eef1f8;
-  --t-slate: #9aa2b5;
-  --t-night: #eef1f8;
-  --t-dawn: #3a2c36;
-  --t-glass: rgb(18 22 36 / 0.62);
-  --t-pill: #eef1f8;
-  --t-pill-ink: #0a0c14;
-  --t-dots: #3b4669;
-  --t-wordmark: rgb(170 184 255 / 0.32);
-  --t-shadow-sheet: 0 30px 60px -40px rgb(0 0 0 / 0.6);
-  --t-shadow-card: 0 50px 100px -50px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(143 166 224 / 0.08);
-  --t-shadow-lift: 0 60px 120px -40px rgb(61 79 184 / 0.45), 0 0 0 1px rgb(143 166 224 / 0.14);
-  --t-shadow-pill: 0 18px 36px -14px rgb(143 166 224 / 0.45);
-  --t-sky:
-    radial-gradient(60% 40% at 100% 2%, rgb(143 166 224 / 0.14), transparent 70%),
-    radial-gradient(50% 30% at 0% 96%, rgb(246 227 218 / 0.08), transparent 70%),
-    linear-gradient(180deg, #0a0c14 0%, #0c0f1a 30%, #0e1220 55%, #141a30 72%, #1d2648 86%, #2f3f78 96%, #3f54a0 100%);
-}
-
-@utility bg-atmosfera {
-  background:
-    radial-gradient(40% 60% at 0% 100%, color-mix(in srgb, var(--t-dawn) 80%, transparent), transparent 70%),
-    linear-gradient(180deg, var(--t-cloud) 0%, color-mix(in srgb, var(--t-aura) 30%, var(--t-cloud)) 45%, var(--t-aura) 100%);
-}
-
-@utility dots {
-  background-image: radial-gradient(circle, var(--t-dots) 1.1px, transparent 1.7px);
-  background-size: 8px 8px;
+  --t-carta: #1d1713;
+  --t-carta-scura: #2a211a;
+  --t-filo: #43372d;
+  --t-filo-forte: #5a4b3e;
+  --t-inchiostro: #f3ebdd;
+  --t-tenue: #bba892;
+  --t-terracotta: #e48a62;
+  --t-terracotta-chiara: #4a2a1c;
+  --t-oliva: #a9b46f;
+  --t-oliva-chiara: #2f3320;
+  --t-ocra: #d4a548;
+  --t-su-terracotta: #1d1713;
+  --t-su-terracotta-tenue: #3a2418;
 }
