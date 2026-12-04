@@ -258,6 +258,17 @@
     background-size: 100% 64px;
     opacity: 0.55;
   }
+  /* Nell'hero i fili restano solo attorno ai blocchi e sfumano prima del testo. */
+  .hero-lines {
+    -webkit-mask-image: linear-gradient(to left, #000 0%, #000 24%, transparent 52%);
+    mask-image: linear-gradient(to left, #000 0%, #000 24%, transparent 52%);
+  }
+  @media (max-width: 767px) {
+    .hero-lines {
+      -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 120px, transparent 200px);
+      mask-image: linear-gradient(to bottom, #000 0, #000 120px, transparent 200px);
+    }
+  }
   .cblock { position: absolute; }
   [data-blocks] .cblock {
     transform: scaleY(0);
